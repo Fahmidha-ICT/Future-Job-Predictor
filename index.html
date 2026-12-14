@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Future Job Predictor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #3482ef, #02ffd1, #000d08);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: white;
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            width: 300px;
+            box-shadow: 0 5px 15px rgba(211, 253, 4, 0.3);
+        }
+        h2 {
+            margin-bottom: 20px;
+        }
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            text-align: center;
+        }
+        button {
+            background: rgb(35, 112, 128);
+            color: black;
+            font-weight: bold;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: rgb(203, 209, 25);
+        }
+        #fortune-tag {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🔮  Future Job Predictor</h2>
+        <input id="nameInput" type="text" placeholder="Enter your name" />
+        <br />
+        <button onclick="predictJob()">Predict My Future Job</button>
+        <p id="fortune-tag"></p>
+    </div>
+
+    <script>
+        function predictJob() {
+            let userName = document.getElementById("nameInput").value.trim();
+            if (userName === "") {
+                alert("Please enter your name!");
+                return;
+            }
+
+            let jobs = [
+                "Professional Pizza Taster 🍕",
+                "Chief Meme Officer 😂",
+                "Alien Language Translator 👽",
+                "Netflix Binge Watcher 📺",
+                "Chocolate Quality Inspector 🍫",
+                "Sleep Research Volunteer 😴",
+                "Time Travel Tourist ⏳",
+                "Master of Dad Jokes 🤹‍♂️"
+            ];
+
+            let randomIndex = Math.floor(Math.random() * jobs.length);
+            let futureJob = jobs[randomIndex];
+
+            document.getElementById("fortune-tag").innerText = 
+                `${userName}, your future job is: ${futureJob}`;
+        }
+    </script>
+</body>
+</html>
